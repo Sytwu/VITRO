@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vitro"
+version = "1.0.0"
+description = "3D Gaussian ray tracing of objects sealed in transparent containers"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+license = { text = "Apache-2.0" }
+# torch, torchvision, kaolin and threedgrut come from 3DGRUT's environment (install.sh). The rest is what VITRO
+# imports itself, whether or not 3DGRUT brings it too.
+dependencies = [
+    "warp-lang==1.18.0",
+    "opencv-python",
+    "tqdm",
+    "trimesh==5.1.1",
+    "scipy",
+    "scikit-learn",
+    "scikit-image",
+    "plyfile",
+    "pillow",
+    "numpy",
+    "torchmetrics",
+    "omegaconf",
+    "OpenEXR>=3.3,<4",
+]
+
+[project.optional-dependencies]
+viewer = ["viser==1.1.1"]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["vitro*"]
+
+[tool.setuptools.package-data]
+vitro = ["configs/*.yaml", "configs/recipe/*.yaml", "report_template.html", "tracer/src/**/*", "tracer/include/**/*"]
+
+[tool.pytest.ini_options]
+markers = ["gpu: needs CUDA, builds the tracer", "blender: needs Blender 5.1"]
+addopts = "-m 'not gpu and not blender'"  # the CPU tests. pytest -m gpu FILE runs the GPU ones of a file
+testpaths = ["tests"]
+pythonpath = [".", "tools"]  # tools import each other as scripts do
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["third_party"]
+
+[tool.ruff.format]
+skip-magic-trailing-comma = true
