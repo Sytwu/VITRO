@@ -1,0 +1,1 @@
+{"format": "vitro-datagen/1", "name": "Blob-JapaneseGiantHornet", "object": "insect/japanese_giant_hornet", "medium": {"shape": "blob", "preset": "amber", "ior": 1.55, "bounds": [0.6822, 0.676, 1.1111], "absorption_distance": 0.333}, "environment": "photostudio_brown", "camera_radius": 2.15}

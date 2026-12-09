@@ -1,0 +1,1 @@
+{"format": "vitro-datagen/1", "name": "Cylinder-DarkChub", "object": "fish/dark_chub", "medium": {"shape": "cylinder", "preset": "formalin_green", "ior": 1.335, "radius": 0.2166, "height": 1.1111}, "glass": {"ior": 1.5, "wall_ratio": 0.0277}, "environment": "university_workshop", "camera_radius": 2.2}

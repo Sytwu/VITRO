@@ -1,0 +1,1 @@
+{"format": "vitro-datagen/1", "name": "Cylinder-LiveSharksucker", "object": "fish/live_sharksucker", "medium": {"shape": "cylinder", "preset": "formalin_green", "ior": 1.335, "radius": 0.1391, "height": 1.1111}, "glass": {"ior": 1.5, "wall_ratio": 0.04313}, "environment": "historic_cloister_passage", "camera_radius": 2.2}

@@ -1,0 +1,11 @@
+{
+  "water": {"ior": 1.33},
+  "formalin": {"ior": 1.335, "tint_srgb": "#F5E3A6", "scattering": 0.01,
+               "variation": {"conc_jitter": 0.3, "warm_jitter": 0.2}},
+  "formalin_green": {"ior": 1.335, "tint_srgb": "#D1F5BE", "scattering": 0.01,
+                     "variation": {"conc_jitter": 0.3, "warm_jitter": 0.2}},
+  "glycerin": {"ior": 1.47, "scattering": 0.03,
+               "variation": {"scatter_jitter": 0.12}},
+  "amber": {"ior": 1.55, "absorption_rgb": [0.0202, 0.5052, 4.2131], "absorption_distance": 0.06, "roughness": 0.08,
+            "variation": {"conc_jitter": 0.18, "warm_jitter": 0.15}}
+}

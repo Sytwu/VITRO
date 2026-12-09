@@ -1,0 +1,1 @@
+{"format": "vitro-datagen/1", "name": "Blob-LesserEmperorDragonfly", "object": "insect/lesser_emperor_dragonfly", "medium": {"shape": "blob", "preset": "amber", "ior": 1.55, "bounds": [0.7999, 0.6111, 1.1111], "absorption_distance": 0.333}, "environment": "artist_workshop", "camera_radius": 2.15}

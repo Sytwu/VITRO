@@ -1,0 +1,1 @@
+{"format": "vitro-datagen/1", "name": "Cylinder-JapaneseCrayfish", "object": "fish/japanese_crayfish", "medium": {"shape": "cylinder", "preset": "formalin_green", "ior": 1.335, "radius": 0.3557, "height": 1.1111}, "glass": {"ior": 1.5, "wall_ratio": 0.01687}, "environment": "venice_sunset", "camera_radius": 2.2}

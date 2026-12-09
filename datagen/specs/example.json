@@ -1,0 +1,1 @@
+{"format": "vitro-datagen/1", "name": "Example-Cube", "object": "fish/grass_puffer", "medium": {"shape": "cube", "preset": "water", "ior": 1.333, "size": [0.6, 0.6, 1.0]}, "glass": {"wall_ratio": 0.02}, "environment": [0.8, 0.8, 0.8], "camera_radius": 2.2}

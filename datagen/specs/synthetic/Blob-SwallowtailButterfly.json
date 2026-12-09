@@ -1,0 +1,1 @@
+{"format": "vitro-datagen/1", "name": "Blob-SwallowtailButterfly", "object": "insect/swallowtail_butterfly", "medium": {"shape": "blob", "preset": "amber", "ior": 1.55, "bounds": [0.8736, 0.6111, 1.1111], "absorption_distance": 0.333}, "environment": "university_workshop", "camera_radius": 2.15}

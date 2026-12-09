@@ -1,0 +1,1 @@
+{"format": "vitro-datagen/1", "name": "Sphere-SatsukiAzalea", "object": "flower/satsuki_azalea", "medium": {"shape": "sphere", "preset": "glycerin", "ior": 1.47, "radius": 0.5556}, "glass": {"ior": 1.5, "wall_ratio": 0.0108}, "environment": "university_workshop", "camera_radius": 2.9}

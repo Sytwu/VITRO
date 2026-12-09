@@ -1,0 +1,1 @@
+{"format": "vitro-datagen/1", "name": "Cube-GrassPuffer", "object": "fish/grass_puffer", "medium": {"shape": "cube", "preset": "formalin", "ior": 1.335, "size": [0.3736, 0.4428, 1.1111]}, "glass": {"ior": 1.5, "wall_ratio": 0.03212}, "environment": "university_workshop", "camera_radius": 2.2}

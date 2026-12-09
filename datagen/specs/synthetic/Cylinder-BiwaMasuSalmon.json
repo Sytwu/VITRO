@@ -1,0 +1,1 @@
+{"format": "vitro-datagen/1", "name": "Cylinder-BiwaMasuSalmon", "object": "fish/biwa_masu_salmon", "medium": {"shape": "cylinder", "preset": "formalin_green", "ior": 1.335, "radius": 0.1584, "height": 1.1111}, "glass": {"ior": 1.5, "wall_ratio": 0.03788}, "environment": "glasshouse_interior", "camera_radius": 2.2}

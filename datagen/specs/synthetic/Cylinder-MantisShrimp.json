@@ -1,0 +1,1 @@
+{"format": "vitro-datagen/1", "name": "Cylinder-MantisShrimp", "object": "fish/mantis_shrimp", "medium": {"shape": "cylinder", "preset": "formalin_green", "ior": 1.335, "radius": 0.2293, "height": 1.1111}, "glass": {"ior": 1.5, "wall_ratio": 0.02617}, "environment": "potsdamer_platz", "camera_radius": 2.2}

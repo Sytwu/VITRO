@@ -1,0 +1,1 @@
+{"format": "vitro-datagen/1", "name": "Cylinder-RiceFish", "object": "fish/rice_fish", "medium": {"shape": "cylinder", "preset": "formalin_green", "ior": 1.335, "radius": 0.147, "height": 1.1111}, "glass": {"ior": 1.5, "wall_ratio": 0.04082}, "environment": "artist_workshop", "camera_radius": 2.2}
