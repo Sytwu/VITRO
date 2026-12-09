@@ -1,0 +1,8 @@
+# Baseline: Gaussians fixed on the hull surface, only their colours trained.
+# scripts/paper/rvh_color.py HULL OUT writes OUT/point_cloud.ply first.
+gaussians:
+  init: hull
+  optimize: [color]
+  densify: {stop: 0}
+  prune: {stop: 0}
+  opacity_reset: {stop: 0}

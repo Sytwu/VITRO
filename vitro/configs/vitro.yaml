@@ -1,0 +1,54 @@
+# VITRO's config. A recipe (recipe/<name>.yaml) changes some of these keys, the command line any of them:
+#   python train.py scene=controlled/Burj-Al-Arab recipe=full hull.weight=0.1
+data: data                        # the dataset folder, where download.sh puts the scenes
+scene: synthetic/Cube-GrassPuffer # a scene folder inside it
+recipe: system                    # system, rvh, full, 3dgrt, pgt or rvh_color
+out: runs/${scene}/${recipe}
+seed: 0                           # python, numpy and torch. null leaves them unseeded
+
+train:
+  steps: 30000
+  split: train
+  checkpoints: [15000, 30000]
+  photo_loss: {l1: 0.8, ssim: 0.2}
+
+gaussians:
+  init: container                 # container (random inside it), points (points3d.ply), hull (<out>/point_cloud.ply)
+  count: 100000
+  sh_degree: 3
+  sh_degree_every: 1000
+  optimize: [position, rotation, scale, opacity, color]
+  lr: {position: 1.6e-4, position_final: 1.6e-6, rotation: 1.0e-3, scale: 5.0e-3, opacity: 0.05, color: 2.5e-3}
+  densify: {start: 500, stop: 15000, every: 300, grad: 2.0e-4}
+  prune: {start: 500, stop: 15000, every: 100, opacity: 5.0e-3}
+  opacity_reset: {stop: 15000, every: 3000, value: 0.01}
+
+medium:
+  enabled: true
+  lr: 1.0e-3
+  lr_final: 1.0e-5
+
+refraction:
+  ior: scene                      # scene (the scene's IOR) or a number
+  learn_ior: false
+  reflection: true
+  total_internal_reflection: true
+
+hull:
+  path: scene                     # scene (hull_<split>.ply of the scene) or a path
+  margin: scene                   # scene (the split's hull_margin) or a number, in scene units
+  weight: 0.0
+  warmup: [5000, 15000]
+
+refidu:
+  rounds: []                      # the steps of the Ref-IDU rounds
+  views: 24
+  ref_photos: 3
+  keep_inside: 0.95
+  mask_weight: 0.0
+  color_weight: 0.0
+  warmup: [5000, 15000]
+
+output:
+  report: true
+  video: false

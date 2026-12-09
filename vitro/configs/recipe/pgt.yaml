@@ -1,0 +1,4 @@
+# Pseudo ground truth of a scene photographed without its container: 3DGRT from the COLMAP points.
+gaussians: {init: points}
+refraction: {ior: 1.0, reflection: false}
+medium: {enabled: false}

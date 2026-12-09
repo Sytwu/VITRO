@@ -1,0 +1,3 @@
+# Plain 3DGRT inside the container: no refraction, no reflection, no medium.
+refraction: {ior: 1.0, reflection: false}
+medium: {enabled: false}
