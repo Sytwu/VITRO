@@ -1,0 +1,406 @@
+:root{--blue:#367DBD;--ink:#1d232b;--sub:#5b6573;--line:#e3e7ec;--bg:#fff;--panel:#f4f6f8;--col:960px;--navh:56px;--screen:calc(100svh - var(--navh));
+  --nav:#7c8692;--mute:#8a94a0;--faint:#9aa3ad;--rule:#c9d0d8;color-scheme:light}
+/* dark: the mirror of the light theme, each grey keeps its contrast with the background; the accent is lifted to pass AA */
+:root[data-theme="dark"]{--blue:#4a8fd0;--ink:#e3e7ec;--sub:#8d9299;--line:#22272e;--bg:#0e1116;--panel:#171b21;
+  --nav:#6c7178;--mute:#5e636a;--faint:#52575e;--rule:#32373e;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif}
+a{color:var(--blue);text-decoration:none}
+h2{font:600 30px/1.2 Outfit,sans-serif;margin:0 0 6px;letter-spacing:-.01em}
+h2 em{font-style:normal;color:var(--blue)}
+.eyebrow{font:500 12px JetBrains Mono,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.lead{color:var(--sub);margin:0 0 22px}
+.tldr{font-size:20px;line-height:1.55;margin:10px 0 26px}
+
+/* hero: wordmark, then a strip of extracted objects (stacked-alpha videos drawn into canvases, js/alpha.js) */
+.hero{padding:40px 16px 36px;text-align:center}
+.hero img.mark{width:min(400px,72vw)}
+.hero .strip{--tile:150px;position:relative;width:min(var(--col),100%);margin:30px auto 0;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.hero .track{display:flex;width:max-content;animation:scroll calc(var(--n) * 5s) linear infinite}
+.hero .strip:hover .track{animation-play-state:paused}
+/* the strip's video only feeds both canvases (and is the hover clock); in view, as Chrome may pause an offscreen autoplay */
+.hero .strip>video{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+.hero canvas{background-size:100% 100%}
+.hero .copy{position:relative}.hero .copy canvas.obj{display:block;height:var(--tile);width:calc(var(--n) * var(--tile))}
+.hero .hov{position:absolute;inset:0;display:flex}.hero .hov span{width:var(--tile);height:var(--tile);cursor:zoom-in}
+.hero .hov span{position:relative;overflow:hidden}
+/* hover: the object (full frame on the page colour, which hides the strip's tile below; first zoomed to the tile's crop
+   so it matches the strip) shrinks to its place in the frame, then the through-the-container video fades in over it;
+   on leave the same steps run backwards */
+.hero .hov :is(video,canvas){position:absolute;inset:0;width:100%;height:100%;opacity:0}
+/* scaling about the crop centre keeps that centre on a straight line from the tile centre to its place in the frame */
+.hero .hov .o{background-color:var(--bg);transform-origin:calc(var(--cx) * 100%) calc(var(--cy) * 100%);
+  transform:translate(calc((.5 - var(--cx)) * 100%),calc((.5 - var(--cy)) * 100%)) scale(var(--k));
+  transition:transform .6s cubic-bezier(.65,0,.35,1) .3s,opacity 0s .9s}
+.hero .hov video.s{transition:opacity .3s}
+.hero .hov span.on .o{opacity:1;transform:none;transition:transform .65s cubic-bezier(.65,0,.35,1),opacity 0s}
+.hero .hov span.on video.s{opacity:1;transition:opacity .4s .55s}
+.hero .hint{font-size:13px;color:var(--faint);margin:10px 0 0}
+@keyframes scroll{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.hero .track{animation:none}}
+.hero .subtitle{font:500 clamp(20px,2.6vw,28px)/1.35 Outfit,sans-serif;margin:22px auto 18px;max-width:780px}
+.authors{font-size:17px;margin:0 auto 6px;max-width:var(--col);display:flex;flex-wrap:wrap;justify-content:center;gap:2px 18px}
+.authors a{color:var(--ink);border-bottom:1px solid transparent}.authors a:hover{color:var(--blue);border-color:var(--blue)}
+.authors sup,.affil sup{color:var(--blue);font-size:.7em;margin-left:1px}
+.affil{color:var(--sub);font-size:14px;margin:0 0 26px;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 22px}
+.buttons{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.buttons a{display:inline-flex;align-items:center;gap:8px;padding:9px 20px;border-radius:999px;font:500 15px Inter,sans-serif;
+  border:0;color:var(--blue);background:color-mix(in srgb,var(--blue) 11%,var(--bg));transition:background .15s}
+.buttons a:hover{background:color-mix(in srgb,var(--blue) 18%,var(--bg))}
+.buttons svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.buttons a.primary{background:var(--blue);color:#fff}.buttons a.primary:hover{background:color-mix(in srgb,var(--blue) 88%,#000)}
+.buttons a.off{opacity:.45;pointer-events:none}
+
+/* one content column + sticky top nav (white with a divider from the start; the mark crossfades to the wordmark after the hero) */
+main{max-width:var(--col);margin:0 auto;padding:0 16px;box-sizing:content-box}
+main > section{padding:56px 0 8px;scroll-margin-top:var(--navh)}
+nav.top{position:sticky;top:0;z-index:10;height:var(--navh);background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+nav.top .in{max-width:var(--col);height:100%;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:28px;box-sizing:content-box}
+nav.top .brand{margin-right:auto;display:grid;justify-items:start}nav.top .brand img{grid-area:1/1;height:20px;transition:opacity .3s}
+nav.top .brand .word,nav.top.past .brand .mark{opacity:0}nav.top.past .brand .word{opacity:1}
+nav.top .links{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none}
+nav.top .links a{font:500 14px Outfit,sans-serif;color:var(--nav);padding:17px 0;white-space:nowrap}
+nav.top .links a:hover{color:var(--ink)}nav.top .links a.on{color:var(--blue)}
+nav.top .progress{position:absolute;left:0;bottom:-1px;height:2px;width:calc(var(--p,0) * 100%);background:var(--blue)}
+@media (max-width:600px){nav.top .brand .word{display:none}nav.top.past .brand .mark{opacity:1}nav.top .in{gap:12px}nav.top .links{gap:16px}}
+
+.placeholder{border:1.5px dashed var(--rule);border-radius:14px;background:var(--panel);color:var(--mute);
+  display:grid;place-items:center;text-align:center;padding:24px;font:500 14px Inter,sans-serif}
+
+/* comparison grid (InfiniDream style) */
+.grid{display:grid;grid-template-columns:96px repeat(var(--n),minmax(0,1fr));gap:10px;align-items:center}
+.grid .ch{font:500 13px/1.3 Inter,sans-serif;color:var(--sub);text-align:center}
+.grid .ch:is(.ref,.gt){font-style:italic}
+.grid .ch.ours{color:var(--blue);font-weight:600}
+.grid .rh{font:600 14px Outfit,sans-serif}
+/* cards: canvases drawing their tile of the view's atlas (js/grid.js), the object on the page colour; the poster is the
+   canvas background until the first frame */
+.grid .card{background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden;aspect-ratio:5/6}
+.grid .card.ours{border:2px solid var(--blue)}
+.grid canvas{width:100%;height:100%;display:block;background-repeat:no-repeat}
+/* a method whose frames are not rendered yet (tools/make_cmp.py marks it) */
+.grid .card.wait{border-style:dashed;border-color:var(--rule);background:var(--panel);display:grid;place-items:center;
+  font:500 11px Inter,sans-serif;color:var(--mute);letter-spacing:.02em}
+#results .lead{margin-bottom:14px}#results .tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin-bottom:12px}
+@media (max-width:700px){.grid{grid-template-columns:70px repeat(var(--n),minmax(0,1fr));gap:4px}.grid .ch{font-size:10px}}
+
+
+/* numbers from the paper: booktabs rules, ours in blue, best bold */
+.nums{margin:18px 0 40px}
+.nums .scroll{overflow-x:auto}
+.nums table{margin:0 auto;border-collapse:collapse;font:15px Inter,sans-serif;font-variant-numeric:tabular-nums;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.nums th,.nums td{padding:7px 22px 7px 30px;text-align:right;white-space:nowrap}
+.nums th[rowspan],.nums td:first-child{text-align:left;padding-left:4px}
+.nums thead th{font-weight:500;color:var(--sub);font-size:13px}
+.nums thead tr:first-child th[colspan]{text-align:center;color:var(--ink);border-bottom:1px solid var(--line)}
+.nums thead tr:last-child th{border-bottom:1px solid var(--rule)}
+.nums thead th[rowspan]{vertical-align:bottom;border-bottom:1px solid var(--rule)}
+.nums tr.g td{border-top:1px solid var(--line)}
+.nums thead + tbody tr.g:first-child td{border-top:0}
+.nums sup{display:inline-block;width:0;font-size:10px;color:var(--sub);padding-left:2px}
+.nums sub{font-size:.75em}
+.nums tr.ours td{color:var(--blue);font-weight:500}.nums tr.ours td:first-child{font-weight:600}
+.nums b{font-weight:700}
+.nums figcaption{margin-top:12px;text-align:center;color:var(--sub);font-size:14px}
+.nums small{display:block;font-size:12px;color:var(--mute);margin-top:4px}
+
+pre{background:var(--panel);border-radius:12px;padding:18px;overflow:auto;font:13px/1.5 JetBrains Mono,monospace}
+#bibtex pre{margin:0;white-space:pre-wrap}   /* the whole entry shows: long lines wrap, never scroll */
+footer{text-align:center;color:var(--faint);font-size:13px;margin-top:48px;padding:18px 16px;background:var(--panel);border-top:1px solid var(--line)}
+footer a{color:inherit;text-decoration:underline}
+/* method (js/method.js; drafts/method-v2/page.py writes #mp and css/method.css): a tab per topic, then one slide scaled
+   to fit a light box (light in both themes: the renders are on white and the drawings keep the paper's part colours) */
+#method .lead{margin-bottom:14px}
+.mp{margin:0;--dur:8s}
+.mp .tabs{display:flex;gap:8px}
+.mp .tabs button{position:relative;flex:1 1 0;min-width:0;display:flex;align-items:center;gap:9px;padding:5px 8px 10px;border:1px solid var(--line);border-radius:10px;
+  background:none;color:var(--mute);font:inherit;text-align:left;cursor:pointer}
+.mp .tabs img{flex:none;width:34px;height:34px;object-fit:cover;border-radius:5px;opacity:.5;transition:opacity .2s}
+.mp .tabs span{min-width:0;line-height:1.3}
+.mp .tabs :is(b,small){display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mp .tabs b{font:600 14px Outfit,sans-serif;color:var(--sub)}.mp .tabs small{font:12px Inter,sans-serif}
+.mp .tabs button:hover img{opacity:.8}.mp .tabs button:hover b{color:var(--ink)}
+.mp .tabs [aria-selected="true"]{border-color:var(--blue)}.mp .tabs [aria-selected="true"] b{color:var(--blue)}
+.mp .tabs [aria-selected="true"] small{color:var(--sub)}.mp .tabs [aria-selected="true"] img{opacity:1}
+.mp .tabs button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+/* a bar under each tab: done full, the current one fills over its topic (js/method.js moves on when it is full), the rest empty */
+.mp .bar{position:absolute;left:8px;right:8px;bottom:4px;height:3px;border-radius:2px;background:var(--line);overflow:hidden}
+.mp .bar::after{content:"";display:block;height:100%;width:0;background:var(--blue)}
+.mp .done .bar::after{width:100%}
+.mp [aria-selected="true"] .bar::after{animation:fill var(--dur) linear forwards}
+@keyframes fill{from{width:0}to{width:100%}}
+.mp .stage{position:relative;margin-top:10px;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#FCFCFB}
+:root[data-theme="dark"] .mp .stage{border-color:transparent;filter:brightness(.92)}
+.mp .sl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--s,.5));visibility:hidden;opacity:0;transition:opacity .35s,visibility 0s .35s}
+.mp .sl.on{visibility:visible;opacity:1;transition:opacity .35s}
+.mp.rs *,.mp.rs .bar::after{animation:none!important}   /* js/method.js: one frame without animations restarts them */
+/* paused (a click on the slide) or out of view: the slide and the bar wait where they are */
+.mp:is(.paused,.away) .sl *,.mp:is(.paused,.away) .bar::after{animation-play-state:paused!important}   /* over the slides' own animation rules */
+@media (prefers-reduced-motion:reduce){.mp .sl *{animation:none!important}}
+/* the click target over the slide; a pause mark in its corner, faint on hover, clear while paused */
+.mp .pz{position:absolute;inset:0;z-index:1;width:100%;padding:0;border:0;border-radius:inherit;background:none;cursor:pointer}
+.mp .pz:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.mp .pz::after{content:"❚❚";position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(29,35,43,.6);color:#fff;font:600 10px/1 Inter,sans-serif;letter-spacing:-1px;opacity:0;transition:opacity .2s}
+.mp .pz:focus-visible::after{opacity:.35}@media (hover:hover){.mp .pz:hover::after{opacity:.35}}.mp.paused .pz::after{opacity:.9}
+.mp figcaption{margin:8px 0 0;text-align:center;color:var(--sub);font-size:15px;line-height:1.5;min-height:1.5em}
+.mp figcaption p{margin:0}.mp figcaption b{color:var(--ink);font-weight:600}
+@media (max-width:700px){
+  /* phones: five narrow tabs, thumbnail over the title, no subtitle */
+  .mp .tabs{gap:4px}
+  .mp .tabs button{flex-direction:column;gap:4px;padding:4px 2px 11px;text-align:center}
+  .mp .tabs img{width:100%;height:auto;aspect-ratio:1}.mp .tabs small{display:none}.mp .tabs b{font-size:11px}
+  .mp .bar{left:4px;right:4px}
+}
+/* viewer (js/splat.js): picker | view | options. Stacked here (phones, short screens): the square view, the options, then
+   the picker as a two-column list; three columns in the one-screen layout below. A message sits over the canvas while
+   loading or on error; before the click to load, the box shows the scene's first through-the-glass frame. */
+.splat{margin:0 0 28px}
+.splat .cols{display:grid;gap:16px;grid-template-areas:"view" "opts" "pick"}
+.splat .view{grid-area:view;position:relative;width:100%;max-width:600px;margin:0 auto;aspect-ratio:1;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.splat canvas{display:block;width:100%;height:100%;cursor:grab}.splat canvas:active{cursor:grabbing}
+.splat canvas[hidden]{display:none!important}   /* three.js sets display:block inline on its canvas */
+.splat .msg{position:absolute;inset:0;margin:0;display:grid;place-items:center;padding:16px;text-align:center;color:var(--sub);font:500 13px Inter,sans-serif;pointer-events:none}
+.splat .held .msg{background:color-mix(in srgb,var(--bg) 60%,transparent)}   /* dims the frame a loading 3D view keeps (js/splat.js) */
+.splat .msg[hidden]{display:none}
+.splat .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.splat .hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);margin:0;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--sub);font:500 12px Inter,sans-serif;pointer-events:none}
+.splat .hint[hidden]{display:none}
+/* section header (Skyfall-GS layout): title left, how-to right */
+.vhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 48px;margin-bottom:20px}
+.vhead h2{margin:0}.vhead p{flex:0 1 330px;margin:0 0 3px;color:var(--sub);font-size:15px;line-height:1.5}
+/* compare: the divider over the frames (--x, 0-1 of the square), a label in each top corner; only the bar takes the pointer */
+.splat .wipe{position:absolute;inset:0;pointer-events:none}.splat .wipe[hidden]{display:none}
+.splat .wipe i{position:absolute;top:10px;left:10px;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--bg) 80%,transparent);color:var(--ink);font:500 11px Inter,sans-serif;font-style:normal}
+.splat .wipe i+i{left:auto;right:10px}
+.splat .wipe b{position:absolute;top:0;bottom:0;left:calc(var(--x) * 100%);width:28px;margin-left:-14px;pointer-events:auto;cursor:ew-resize;touch-action:none}
+.splat .wipe b::before{content:"";position:absolute;top:0;bottom:0;left:13px;width:2px;background:var(--blue)}
+.splat .wipe b::after{content:"‹ ›";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;
+  background:var(--blue);color:#fff;display:grid;place-items:center;font:600 13px/1 Inter,sans-serif;letter-spacing:1px}
+/* picker: rows of thumbnail + name and container, grouped by dataset */
+.splat .pick{grid-area:pick;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px 16px}
+.splat .grp{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:2px 8px;grid-column:1/-1}
+.splat :is(.grp,.opts) h3{grid-column:1/-1;margin:0 0 4px;font:600 12px Inter,sans-serif;color:var(--mute)}
+.splat .grp button{display:flex;align-items:center;gap:10px;width:100%;padding:4px;border:1px solid transparent;border-radius:9px;background:none;cursor:pointer;text-align:left;font:12px/1.35 Inter,sans-serif;color:var(--mute)}
+.splat .grp img{flex:none;width:48px;height:36px;object-fit:cover;border:1px solid var(--line);border-radius:6px}
+.splat .grp b{display:block;font:500 13px Inter,sans-serif;color:var(--sub)}
+.splat .grp button:hover{background:var(--panel)}.splat .grp button:hover b{color:var(--ink)}
+.splat .grp button.on{border-color:var(--blue)}.splat .grp button.on b{color:var(--blue)}
+/* segmented control (results tabs; .seg in the method slides is a ray segment) */
+#results .seg{display:flex;padding:3px;border:1px solid var(--line);border-radius:999px;font:500 13px Inter,sans-serif}
+#results .seg button{border:1px solid transparent;background:none;border-radius:999px;color:var(--sub);cursor:pointer;font:inherit;padding:5px 14px;white-space:nowrap}
+#results .seg button.on{border-color:var(--blue);color:var(--blue)}
+#results .seg[hidden]{display:none}   /* the scene row (js/grid.js): phones only */
+/* options: the view modes, icon buttons, background swatches, then the scene card */
+.splat .opts{grid-area:opts;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end}
+/* view modes: a full-width row each, a radio dot before the label */
+.splat .modes{display:grid;gap:4px}
+.splat .modes button{display:flex;align-items:center;gap:8px;width:100%;padding:4px 10px;border:1px solid var(--line);border-radius:9px;background:none;color:var(--sub);cursor:pointer;text-align:left;font:500 13px/1.35 Inter,sans-serif}
+.splat .modes button::before{content:"";flex:none;width:10px;height:10px;border:1.5px solid currentColor;border-radius:50%}
+.splat .modes button:hover{color:var(--ink)}
+.splat .modes button.on{border-color:var(--blue);color:var(--blue)}.splat .modes button.on::before{background:currentColor;box-shadow:inset 0 0 0 2px var(--bg)}
+/* reset, auto-rotate, compare: a row each like the view modes, icon + label; the two toggles end in a switch, blue and
+   knob right when on (aria-pressed) */
+.splat .tools{display:grid;gap:4px}
+.splat .tb{display:flex;align-items:center;gap:8px;width:100%;padding:4px 10px;border:1px solid var(--line);border-radius:9px;background:none;color:var(--sub);cursor:pointer;text-align:left;font:500 13px/1.35 Inter,sans-serif}
+.splat .tb svg{flex:none;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.splat .tb:not(:disabled):hover{color:var(--ink)}
+.splat .tb:active:not(:disabled){background:var(--panel)}
+.splat .tb[aria-pressed="true"]{border-color:var(--blue);color:var(--blue)}
+.splat .tg{flex:none;position:relative;width:26px;height:14px;margin-left:auto;border-radius:7px;background:var(--rule);transition:background .15s}
+.splat .tg::after{content:"";position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:#fff;transition:transform .15s}
+.splat [aria-pressed="true"] .tg{background:var(--blue)}.splat [aria-pressed="true"] .tg::after{transform:translateX(12px)}
+/* backgrounds: round swatches (the page's own is split light/dark), the chosen one ringed */
+.splat .sw{display:flex;gap:10px;padding:4px}
+.splat .sw button{width:24px;height:24px;padding:0;border:1px solid var(--rule);border-radius:50%;cursor:pointer}
+.splat .sw [data-bg=theme]{background:linear-gradient(135deg,#fff 50%,#0e1116 50%)}
+.splat .sw [data-bg=white]{background:#fff}.splat .sw [data-bg=black]{background:#000}
+.splat .sw [data-bg=checker]{background:repeating-conic-gradient(var(--rule) 0 25%,var(--bg) 0 50%) 0 0/12px 12px}
+.splat .sw button.on{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--blue)}
+.pill{border:1px solid var(--line);background:var(--bg);border-radius:999px;color:var(--sub);cursor:pointer;font:500 12px Inter,sans-serif;padding:6px 12px;white-space:nowrap}
+.pill:hover{color:var(--ink)}.pill[aria-pressed="true"]{border-color:var(--blue);color:var(--blue)}
+.splat button:disabled{opacity:.4;cursor:default}   /* no pointer-events:none: the title says why */
+.splat button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.splat .why{margin:4px 0 0;font:11px/1.4 Inter,sans-serif;color:var(--mute)}.splat .why[hidden]{display:none}
+.splat .ior{display:flex;align-items:center;gap:8px;font:500 12px Inter,sans-serif;color:var(--sub)}.splat .ior[hidden]{display:none}
+.splat .ior input{flex:1;min-width:90px;accent-color:var(--blue)}
+.splat .ior output{min-width:2.6em;color:var(--blue);font-variant-numeric:tabular-nums}
+.splat .info{flex:1 1 100%}
+.splat dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0;font:12px/1.45 Inter,sans-serif;font-variant-numeric:tabular-nums}
+.splat dt{color:var(--mute)}.splat dd{margin:0;color:var(--ink)}
+/* theme toggle in the top nav: same box as the testing menu button; shows the moon in light, the sun in dark */
+.theme{flex:none;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:6px;background:none;color:var(--nav);cursor:pointer}
+.theme:hover{color:var(--blue)}
+.theme svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.theme .sun,:root[data-theme="dark"] .theme .moon{display:none}:root[data-theme="dark"] .theme .sun{display:inline}
+/* click to load: one play pill centred over a poster (comparison grid, teaser, viewer); nothing heavy loads before
+   its click. js/shared.js playButton makes it. */
+button.load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;display:inline-flex;align-items:center;gap:9px;
+  padding:10px 22px 10px 18px;border:1.5px solid var(--blue);border-radius:999px;background:var(--bg);color:var(--blue);
+  font:500 15px Outfit,sans-serif;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s}
+button.load svg{width:12px;height:12px;fill:currentColor}
+button.load:hover{background:var(--blue);color:var(--bg)}
+.cmp,.teaser{position:relative}
+.cmp .veil{position:absolute;inset:-6px;z-index:2;border-radius:14px;background:color-mix(in srgb,var(--bg) 70%,transparent)}
+.grid .rh{white-space:nowrap}
+@media (max-width:700px){.grid .rh{font-size:11px}}
+.teaser{aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--bg)}.teaser video{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* one screen per part: the hero and every section are exactly the visible height (100svh minus the nav), so a scroll or a
+   nav jump shows a whole part. Phones and short screens keep the natural flow and only get the minimum height. */
+.hero,main > section{min-height:var(--screen)}
+@media (min-width:900px) and (min-height:600px){
+  main{--cw:min(var(--col),100vw - 32px)}   /* the column's width */
+  .hero,main > section{height:var(--screen);display:flex;flex-direction:column;justify-content:center}
+  .hero{padding-block:40px}.hero img.mark{align-self:center}
+  main > section{padding:40px 0}
+  /* .fit wraps each part's media box: its natural height, shrunk to the room left; the box inside keeps its ratio */
+  .fit{flex:0 1 var(--fh);min-height:0;container-type:size;display:grid;place-items:center}
+  #teaser .fit{--fh:calc(var(--cw) * 9 / 16)}
+  .teaser{width:min(100cqw,100cqh * 16 / 9)}
+  /* method: the box takes the height its slides need (js/method.js) and shrinks to the room left */
+  #method{padding-block:24px}
+  .mp{flex:0 1 auto;min-height:0;display:flex;flex-direction:column}.mp .stage{flex:0 1 auto;min-height:0}
+  /* results: 3 rows of 5:6 cards under a header row of up to two lines (34px), sized for 6 columns in both modes */
+  #results .fit{--fh:calc((var(--cw) - 156px) / 6 * 6 / 5 * 3 + 64px)}
+  .grid{--card:min((100cqw - 156px) / 6,(100cqh - 64px) / 3 * 5 / 6);grid-template-columns:96px repeat(var(--n),var(--card));justify-content:center}
+  #bibtex pre{flex:none}
+  /* viewer: three columns around a square view as large as the room left, inside the page column like every section;
+     the figure is the size container; the picker and the options are as tall as the view and scroll inside */
+  .splat{flex:1 1 0;min-height:0;margin:0;width:100%;container-type:size}
+  .splat .cols{--side:200px;--sq:min(100cqh,100cqw - 2 * (var(--side) + 16px));height:100%;gap:16px;align-content:center;justify-content:center;
+    grid-template-areas:"pick view opts";grid-template-columns:var(--side) var(--sq) var(--side);grid-template-rows:var(--sq)}
+  .splat .view{max-width:none}
+  .splat :is(.pick,.opts){min-height:0;overflow:hidden auto;border:1px solid var(--line);border-radius:12px;scrollbar-width:thin}
+  .splat .pick{display:block;padding:10px 8px}.splat .grp{display:block}.splat .grp+.grp{margin-top:10px}.splat .grp h3{margin-left:4px}
+  .splat .opts{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:12px;padding:12px 8px}
+  .splat .info{flex:none;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+  /* compact so the whole column, scene card included, fits beside the square without scrolling */
+  .splat .opts{gap:8px;padding:8px}
+  .splat :is(.modes,.tools){gap:3px}.splat :is(.modes button,.tb){padding:2px 10px}
+  .splat :is(.grp,.opts) h3{margin-bottom:2px}
+  .splat .sw{gap:6px;padding:2px 4px}.splat .sw button{width:20px;height:20px}
+  .splat .info{padding-top:6px}.splat dl{gap:0 12px;line-height:1.35}
+  .splat .opts:has(.ior:not([hidden])) dl > :is(:nth-child(7),:nth-child(8)){display:none}   /* IOR row: the slider shows it */
+  .splat div:has(> .sw){display:flex;flex-wrap:wrap;align-items:center}.splat div:has(> .sw) h3{margin:0 auto 0 0}.splat .why{flex-basis:100%}
+  .nums{margin:14px 0 28px}
+}
+/* short screens: tighter table rows so the numbers and the whole BibTeX entry share one screen */
+@media (min-width:900px) and (min-height:600px) and (max-height:820px){
+  .nums th,.nums td{padding-block:4px}.nums{margin:10px 0 20px}
+}
+@media (min-width:900px) and (min-height:600px) and (max-height:700px){#bibtex{padding-block:16px}#bibtex pre{font-size:12px;line-height:1.4;padding:12px 16px}
+  .nums th,.nums td{padding-block:2px}.nums{margin:6px 0 12px}}
+@media (min-width:900px) and (min-height:600px) and (max-height:640px){#bibtex{padding-block:8px}#bibtex h2{font-size:24px}#bibtex pre{font-size:11.5px;line-height:1.35}}
+/* very short screens: the viewer's option column drops what the picker beside it already says */
+@media (min-width:900px) and (min-height:600px) and (max-height:640px){.splat .opts{gap:6px}.splat .info h3{display:none}.splat :is(.modes button,.tb){font-size:12px;line-height:1.25}
+  .splat .info dl > :nth-child(-n+4){display:none}   /* Dataset and Container: the picker beside it already shows both */
+}
+.grid .card .lab{display:none}   /* a card's own label (js/grid.js): phones only, below */
+/* phones (12/10): every section one phone screen or less. No forced screen height; tighter rhythm and headings; the hero's
+   links as a 4 x 2 grid of tiles; the viewer's scenes as one strip under the view, its options as chip rows; the method
+   tabs flat as on a desktop (one stage height for every topic, js/method.js); the results one scene at a time as a 3 x 2 grid
+   (js/grid.js); the numbers table whole in the column */
+@media (max-width:600px){
+  .hero,main > section{min-height:0}
+  main > section{padding:28px 0 4px}
+  h2{font-size:24px;line-height:1.2;margin-bottom:4px}
+  .lead{font-size:15px;line-height:1.5;margin:0 0 12px}
+
+  .hero{padding:20px 16px 12px}
+  .hero img.mark{width:min(240px,62vw)}
+  .hero .subtitle{font-size:18px;margin:10px auto;text-wrap:balance}.hero .subtitle br{display:none}
+  .authors{font-size:15px;line-height:1.5;gap:0 12px}
+  .affil{font-size:13px;line-height:1.45;margin-bottom:14px;gap:0 14px}
+  .buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .buttons a{flex-direction:column;justify-content:center;gap:2px;min-height:48px;padding:4px 2px;border-radius:12px;font-size:12px}
+  .buttons svg{width:16px;height:16px}
+  .hero .strip{--tile:120px;margin-top:14px}
+  .hero .hint{margin-top:2px}
+
+  .tldr{font-size:17px;line-height:1.5;margin:4px 0 14px}
+
+  .vhead{display:block;margin-bottom:10px}.vhead p{display:none}   /* the mode buttons say it */
+  .splat{margin:0}
+  /* the view (as large as the room left by the rest, at most the column), the scenes as a grid of thumbnails under a
+     dataset label (two datasets to a row; the chosen scene's name leads the line of facts), the four views 2 x 2, the
+     three tools in a row, the backgrounds, the facts: every row inside the column */
+  .splat .cols{gap:8px;grid-template-areas:"view" "pick" "opts";grid-template-columns:minmax(0,1fr)}
+  .splat .view{max-width:min(100%,calc(100svh - var(--navh) - 482px))}   /* 482: the heading, scenes, options and gaps */
+  .splat .pick{grid-template-columns:1fr 1fr;gap:6px 12px}
+  .splat .grp{grid-column:auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 4px}
+  .splat .grp h3{margin:0;font-size:12px}
+  .splat .grp button{display:block;padding:2px;font-size:0}   /* font-size 0: the name and container stay for screen readers */
+  .splat .grp img{display:block;width:100%;height:auto;aspect-ratio:4/3}
+  .splat .grp b{display:none}
+  .splat .opts{display:grid;gap:6px;grid-template-columns:minmax(0,1fr)}
+  .splat .opts > div:first-child > h3,.splat .info h3{display:none}
+  .splat .modes{grid-template-columns:1fr 1fr;gap:6px}
+  .splat .tools{display:flex;gap:6px}
+  .splat :is(.modes button,.tb){min-height:38px;padding:4px 10px;white-space:nowrap}
+  .splat .tb{flex:1 1 auto;width:auto;justify-content:center;gap:5px;padding:4px 6px;font-size:12.5px}.splat .tb .tg{margin-left:2px}
+  .splat .tb svg{display:none}   /* words only (the two toggles keep their switch): one row fits a 360 px phone */
+  .splat div:has(> .sw){display:flex;align-items:center;gap:2px 10px;flex-wrap:wrap}
+  .splat div:has(> .sw) h3{margin:0;font-size:12px}
+  .splat .sw{gap:8px;padding:0}
+  .splat .sw button{width:32px;height:32px}
+  .splat .why{margin:0;font-size:12px}
+  .splat dl{display:flex;flex-wrap:wrap;gap:0 6px;color:var(--sub)}
+  .splat dl::before{content:attr(data-name) " ·";font-weight:600;color:var(--ink)}   /* js/splat.js sets data-name */
+  .splat dt{display:none}.splat dd:not(:last-child)::after{content:" ·";color:var(--mute)}
+
+  #method .lead{display:none}   /* the caption under the box says it */
+  /* the tabs flat as on a desktop: thumbnail left of the title, the bar under them; no subtitle. One row where the five
+     titles fit (from 521 px), else 3 + 2, below */
+  .mp .tabs button{flex-direction:row;gap:6px;padding:2px 6px 8px;text-align:left}
+  .mp .tabs img{width:20px;height:20px;aspect-ratio:auto}
+  .mp .tabs b{font-size:12px}
+  .mp .bar{left:6px;right:6px;bottom:3px}
+  .mp .stage{margin-top:6px}
+  .mp figcaption{font-size:14px;line-height:1.45;margin-top:4px;min-height:calc(3 * 1.45em)}   /* 3 lines for every topic: nothing below moves */
+
+  #results .lead{font-size:14px;margin-bottom:10px}
+  #results .tabs{gap:6px;margin-bottom:8px}
+  #results .seg{max-width:100%}
+  .cmp .veil{inset:0}   /* inside the column */
+  #results .seg button{min-height:40px;padding:6px 9px}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .grid .ch,.grid .rh,.grid > :first-child,.grid [hidden]{display:none!important}
+  .grid .card{position:relative}
+  .grid .card.gt{order:-2}.grid .card.ours{order:-1}
+  .grid .card .lab{display:block;position:absolute;left:0;right:0;bottom:0;padding:2px 4px;font:500 12px/1.3 Inter,sans-serif;font-style:normal;text-align:center;
+    color:var(--sub);background:color-mix(in srgb,var(--bg) 80%,transparent)}
+  .grid .card.ours .lab{color:var(--blue);font-weight:600}
+
+  .nums{margin:10px 0 18px}
+  .nums table{font-size:12.5px;width:100%}
+  .nums th,.nums td{padding:5px 2px 5px 6px}.nums td:last-child,.nums th:last-child{padding-right:14px}   /* room for the last column's marks */
+  .nums td:first-child{white-space:normal;min-width:5.5em}
+  .nums thead th{font-size:12px}
+  .nums thead tr:first-child th[colspan]{white-space:normal}
+  .nums figcaption{font-size:13px;margin-top:8px;text-align:left}
+  .nums small{font-size:12px}
+  #bibtex pre{font-size:10.5px;line-height:1.4;padding:10px}
+  footer{margin-top:24px}
+}
+@media (max-width:520px){.mp .tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+  .mp .tabs button{grid-column:span 2}.mp .tabs button:nth-child(n+4){grid-column:span 3}}
+/* the narrowest phones: the five nav links fit beside the mark and the theme button */
+@media (max-width:380px){nav.top .in{gap:8px}nav.top .links{gap:11px}nav.top .links a{font-size:13px}
+  .nums table{font-size:12px}.nums th,.nums td{padding-left:4px}.nums td:last-child,.nums th:last-child{padding-right:10px}
+  .splat .tb{font-size:12px;gap:4px;padding:4px 5px}
+  #bibtex pre{font-size:10px;padding:8px}#bibtex h2{font-size:21px}.nums figcaption{font-size:12px}.nums small{font-size:11px}}
+/* touch: the theme button and the top-left mark big enough for a thumb */
+@media (pointer:coarse){.theme{width:44px;height:44px}nav.top .brand{position:relative}nav.top .brand::after{content:"";position:absolute;inset:-12px}}
+/* the hero hint: hover with a mouse, tap on a touch screen */
+.hero .hint .tap{display:none}
+@media (hover:none){.hero .hint .tap{display:inline}.hero .hint .hover{display:none}}
+/* phones on their side (short and wide, so the one-screen layout is off): the viewer's square and the method box fit
+   the screen under the nav */
+@media (orientation:landscape) and (max-height:500px){
+  .splat .view{max-width:calc(100svh - var(--navh) - 24px)}
+  #method .lead{display:none}
+  .mp .stage{max-height:calc(100svh - var(--navh) - 64px)}   /* the tabs and the box together; the heading scrolls above */
+  .mp figcaption{min-height:3em}   /* two lines for every topic */
+}

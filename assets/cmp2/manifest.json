@@ -1,0 +1,451 @@
+{
+ "tile": [
+  300,
+  360
+ ],
+ "tabs": [
+  {
+   "key": "synthetic",
+   "label": "Synthetic",
+   "rows": [
+    "Dragonfly",
+    "Octopus",
+    "Hibiscus"
+   ],
+   "obj": {
+    "src": "synthetic_obj.mp4",
+    "poster": "synthetic_obj.webp",
+    "stacked": true,
+    "cols": [
+     [
+      "GT object",
+      "gt"
+     ],
+     [
+      "3DGRT",
+      ""
+     ],
+     [
+      "GLINT",
+      ""
+     ],
+     [
+      "ReNeuS",
+      ""
+     ],
+     [
+      "Agent (Sol 6.1)",
+      ""
+     ],
+     [
+      "VITRO (ours)",
+      "ours"
+     ]
+    ],
+    "wait": [
+     [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    ]
+   },
+   "glass": {
+    "src": "synthetic_glass.mp4",
+    "poster": "synthetic_glass.jpg",
+    "stacked": false,
+    "cols": [
+     [
+      "GT scene",
+      "gt"
+     ],
+     [
+      "3DGRT",
+      ""
+     ],
+     [
+      "ReNeuS",
+      ""
+     ],
+     [
+      "Agent (Sol 6.1)",
+      ""
+     ],
+     [
+      "VITRO (ours)",
+      "ours"
+     ]
+    ],
+    "wait": [
+     [
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    ]
+   }
+  },
+  {
+   "key": "controlled",
+   "label": "Controlled",
+   "rows": [
+    "Pisa Tower",
+    "Burj Al Arab",
+    "Pirate Ship"
+   ],
+   "obj": {
+    "src": "controlled_obj.mp4",
+    "poster": "controlled_obj.webp",
+    "stacked": true,
+    "cols": [
+     [
+      "Pseudo GT",
+      "gt"
+     ],
+     [
+      "3DGRT",
+      ""
+     ],
+     [
+      "GLINT",
+      ""
+     ],
+     [
+      "ReNeuS",
+      ""
+     ],
+     [
+      "Agent (Sol 6.1)",
+      ""
+     ],
+     [
+      "VITRO (ours)",
+      "ours"
+     ]
+    ],
+    "wait": [
+     [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    ]
+   },
+   "glass": {
+    "src": "controlled_glass.mp4",
+    "poster": "controlled_glass.jpg",
+    "stacked": false,
+    "cols": [
+     [
+      "3DGRT",
+      ""
+     ],
+     [
+      "ReNeuS",
+      ""
+     ],
+     [
+      "Agent (Sol 6.1)",
+      ""
+     ],
+     [
+      "VITRO (ours)",
+      "ours"
+     ]
+    ],
+    "wait": [
+     [
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "",
+      "",
+      "",
+      ""
+     ]
+    ]
+   }
+  },
+  {
+   "key": "reneus",
+   "label": "Wild (ReNeuS)",
+   "rows": [
+    "Lanternfly",
+    "Cricket",
+    "Beetle"
+   ],
+   "obj": {
+    "src": "reneus_obj.mp4",
+    "poster": "reneus_obj.webp",
+    "stacked": true,
+    "cols": [
+     [
+      "Full scene (VITRO)",
+      "ref"
+     ],
+     [
+      "3DGRT",
+      ""
+     ],
+     [
+      "GLINT",
+      ""
+     ],
+     [
+      "ReNeuS",
+      ""
+     ],
+     [
+      "Agent (Sol 6.1)",
+      ""
+     ],
+     [
+      "VITRO (ours)",
+      "ours"
+     ]
+    ],
+    "wait": [
+     [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    ]
+   },
+   "glass": {
+    "src": "reneus_glass.mp4",
+    "poster": "reneus_glass.jpg",
+    "stacked": false,
+    "cols": [
+     [
+      "3DGRT",
+      ""
+     ],
+     [
+      "ReNeuS",
+      ""
+     ],
+     [
+      "Agent (Sol 6.1)",
+      ""
+     ],
+     [
+      "VITRO (ours)",
+      "ours"
+     ]
+    ],
+    "wait": [
+     [
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "",
+      "",
+      "",
+      ""
+     ]
+    ]
+   }
+  },
+  {
+   "key": "wild",
+   "label": "Wild",
+   "rows": [
+    "Seahorse",
+    "Lobster",
+    "Sturgeon"
+   ],
+   "obj": {
+    "src": "wild_obj.mp4",
+    "poster": "wild_obj.webp",
+    "stacked": true,
+    "cols": [
+     [
+      "Full scene (VITRO)",
+      "ref"
+     ],
+     [
+      "3DGRT",
+      ""
+     ],
+     [
+      "GLINT",
+      ""
+     ],
+     [
+      "ReNeuS",
+      ""
+     ],
+     [
+      "Agent (Sol 6.1)",
+      ""
+     ],
+     [
+      "VITRO (ours)",
+      "ours"
+     ]
+    ],
+    "wait": [
+     [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    ]
+   },
+   "glass": {
+    "src": "wild_glass.mp4",
+    "poster": "wild_glass.jpg",
+    "stacked": false,
+    "cols": [
+     [
+      "3DGRT",
+      ""
+     ],
+     [
+      "ReNeuS",
+      ""
+     ],
+     [
+      "Agent (Sol 6.1)",
+      ""
+     ],
+     [
+      "VITRO (ours)",
+      "ours"
+     ]
+    ],
+    "wait": [
+     [
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "",
+      "",
+      "",
+      ""
+     ],
+     [
+      "",
+      "",
+      "",
+      ""
+     ]
+    ]
+   }
+  }
+ ]
+}

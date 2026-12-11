@@ -1,0 +1,73 @@
+/* written by drafts/method-v2/page.py: the deck's CSS scoped to the page's slides, then the page's changes */
+#mp .sl{--ink:#1d232b;--sub:#4a5563;--mute:#6b7480;--line:#e3e7ec;--blue:#367DBD;--bg:#FCFCFB}
+#mp .sl{background:var(--bg);padding:80px 120px;display:flex;flex-direction:column;font-family:Inter,Arial,sans-serif;color:var(--ink)}
+#mp .sl .row{display:flex;align-items:flex-start;justify-content:center}
+#mp .sl .main{margin:auto 0}
+#mp .sl .two{display:flex;align-items:flex-start;justify-content:space-between;margin:48px 0 0}
+#mp .sl .body{margin:48px 0 0;align-self:center}
+#mp .sl .grp{display:flex;flex-direction:column;gap:22px}
+#mp .sl .k{font-size:24px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--blue);margin:0}
+#mp .sl .stack{display:flex;flex-direction:column;gap:22px}
+#mp .sl .fig{display:flex;flex-direction:column;align-items:center;gap:8px}
+#mp .sl .fig img, #mp .sl .col img{border-radius:12px;object-fit:cover;box-shadow:0 0 0 1px var(--line)}
+#mp .sl .fig .t{font-size:28px;font-weight:600;line-height:1.2;margin:6px 0 0;text-align:center;color:var(--ink)}
+#mp .sl .d{font-size:24px;line-height:1.25;color:var(--mute);margin:0;text-align:center}
+#mp .sl .d.left{text-align:left;width:700px}
+#mp .sl .d .o{color:#C45C12;font-weight:600}
+#mp .sl .note{font-size:26px;line-height:1.35;color:var(--sub);margin:36px 0 0;text-align:center}
+#mp .sl .mini{margin:10px 0 0;flex:none}
+#mp .sl .note b{color:var(--ink)}
+#mp .sl .arw{font-size:44px;line-height:1;color:var(--mute);margin:0 14px}
+#mp .sl .col{display:flex;flex-direction:column;align-items:center;gap:10px;width:160px}
+#mp .sl .parts{margin:28px 0 0;display:flex;flex-direction:column;gap:16px}
+#mp .sl .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px 32px}
+#mp .sl .part{display:flex;align-items:center;gap:14px}
+#mp .sl .part p{margin:0;font-size:26px;line-height:1.2;color:var(--mute)}
+#mp .sl .part b{color:var(--ink);font-weight:600}
+#mp .sl .draw{position:relative;width:840px;height:656px;flex:none}
+#mp .sl .draw4{position:relative;width:520px;height:532px;flex:none}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+#mp .sl .ap{animation:fadein .6s ease both;animation-delay:var(--d,0s)}
+#mp .sl .seg{animation:fadein var(--t,.6s) linear both;animation-delay:var(--d,0s)}
+@keyframes pulse{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(2.4)}}
+#mp .sl .pulse{opacity:0;transform-box:fill-box;transform-origin:center;animation:pulse .9s ease-out both;animation-delay:var(--d,0s)}
+@keyframes pulsebox{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.12,1.35)}}
+#mp .sl .pulse.box{animation-name:pulsebox;animation-duration:1.1s}
+#mp .sl{padding:16px 32px;background:none;font-size:32px;line-height:1.2;width:max-content}
+#mp .sl *{margin:0}
+#mp .sl .two{margin:0;gap:80px}#mp .sl .body{margin:0}#mp .sl .main{margin:0}
+#mp .sl .d{font-size:26px}#mp .sl .k{font-size:26px}
+@media (max-width:700px){
+  #mp .sl{width:860px}
+  #mp .sl .two{flex-direction:column;align-items:center;gap:48px}
+  #mp .sl .row{flex-wrap:wrap;row-gap:28px}
+  #mp .sl .main{display:grid;grid-template-columns:repeat(3,auto);gap:28px 20px}#mp .sl .main .arw{display:none}
+  #mp .sl .main .fig{width:250px!important}#mp .sl .main img{width:250px!important;height:250px!important}
+  #mp .sl .draw4 + .d{max-width:520px}
+  #mp .sl .stack .fig{width:200px!important}
+  #mp .sl .d,#mp .sl .k,#mp .sl .note{font-size:30px}#mp .sl .fig .t{font-size:32px}
+  /* phones (12/10): every topic about as tall as the tallest (Refract), so the box, one height for all, has no big empty
+     areas, and each reads top to bottom. Groups 32 apart; Refract's close-ups 300 */
+  #mp .sl .two{gap:32px}
+  #mp .sl[data-id=refract] .grp:last-child .fig{width:300px!important}
+  #mp .sl[data-id=refract] .grp:last-child .fig img{width:300px!important;height:300px!important}
+  /* Overview: two columns, the fifth render centred under them */
+  #mp .sl .main{grid-template-columns:repeat(2,auto);gap:28px 48px;justify-content:center}
+  #mp .sl .main .fig{width:290px!important}#mp .sl .main img{width:280px!important;height:280px!important}
+  #mp .sl .main .fig:last-child{grid-column:1/-1;justify-self:center}
+  /* Extract: the three steps stacked, each its render left and its words and top view right, a down arrow between */
+  #mp .sl[data-id=extract] .row{flex-direction:column;flex-wrap:nowrap;align-items:stretch;row-gap:0}
+  #mp .sl[data-id=extract] .row > .fig{width:auto!important;display:grid;grid-template-columns:260px 1fr;grid-template-rows:auto auto 1fr;
+    column-gap:32px;align-items:start;justify-items:center}
+  #mp .sl[data-id=extract] .row > .fig > img{grid-row:1/4;width:260px!important;height:260px!important}
+  #mp .sl[data-id=extract] .row > .fig .t{margin-top:24px}
+  #mp .sl[data-id=extract] .row > .fig .mini{margin-top:8px}
+  #mp .sl[data-id=extract] .row > .arw{margin:2px 0 2px 116px!important;transform:rotate(90deg);width:28px;text-align:center}
+  /* RVH: the "Same camera" renders three to a row */
+  #mp .sl[data-id=rvh] .grp:last-child .row > .fig{width:228px!important}
+  #mp .sl[data-id=rvh] .grp:last-child .row > .fig > img{width:224px!important;height:224px!important}
+  #mp .sl[data-id=rvh] .grp:last-child .row > .arw{margin-left:4px;margin-right:4px}
+  /* Refract's drawing: labels about 20% larger, so they are 12 px or more on a 390 px phone */
+  #mp .sl .draw text[font-size="24"]{font-size:30px}#mp .sl .draw text[font-size="26"]{font-size:31px}#mp .sl .draw text[font-size="30"]{font-size:36px}
+  #mp .sl .draw text[x="148"]{font-size:30px}   /* Snell's law and its equation: 30, so the equation stays inside its box */
+}
